@@ -28,5 +28,5 @@
 
 ## Strony w serwisie
 
-- [Strona główna – oferta i kontakt](https://www.marzena-litewka.pl/): informacje o adwokacie, pełny zakres usług, dane adresowe oraz formularz kontaktowy.
+- [Strona główna - oferta i kontakt](https://www.marzena-litewka.pl/): informacje o adwokacie, pełny zakres usług, dane adresowe oraz formularz kontaktowy.
 - [Polityka prywatności (RODO)](https://www.marzena-litewka.pl/polityka-prywatnosci): informacje o administratorze danych, celach i podstawach przetwarzania danych osobowych oraz prawach osób, których dane dotyczą.

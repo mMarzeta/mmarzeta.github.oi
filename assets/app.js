@@ -52,7 +52,7 @@
     yearEl.textContent =
       String(startYear) === String(currentYear)
         ? String(startYear)
-        : startYear + '–' + currentYear;
+        : startYear + '-' + currentYear;
   }
 
   function initContactFormValidation() {
