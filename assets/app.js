@@ -1,70 +1,116 @@
-function loadPartialInto(selector, url) {
-  var host = document.querySelector(selector);
-  if (!host) return Promise.resolve();
-  return fetch(url, { cache: 'no-cache' })
-    .then(function(response) { return response.text(); })
-    .then(function(html) { host.innerHTML = html; })
-    .catch(function() { /* ignore */ });
-}
+(function () {
+  'use strict';
 
-function initializeNavbarCollapse() {
-  var navLinks = document.querySelectorAll('.navbar-collapse .nav-link');
-  var navbarCollapse = document.querySelector('.navbar-collapse');
-  if (!navLinks.length || !navbarCollapse) return;
-  navLinks.forEach(function(link) {
-    link.addEventListener('click', function() {
-      if (navbarCollapse.classList.contains('show')) {
-        var bsCollapse = bootstrap.Collapse.getOrCreateInstance(navbarCollapse);
-        bsCollapse.hide();
+  function updateHeaderHeightVar() {
+    var header = document.querySelector('.site-header');
+    if (!header) return;
+    var height = Math.round(header.getBoundingClientRect().height);
+    if (height > 0) {
+      document.documentElement.style.setProperty('--header-h', height + 'px');
+    }
+  }
+
+  function initMobileNav() {
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('primary-nav');
+    if (!toggle || !nav) return;
+
+    function closeMenu() {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    toggle.addEventListener('click', function () {
+      var isOpen = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        closeMenu();
+        toggle.focus();
       }
     });
-  });
-}
 
-function updateYearRange() {
-  var yearEl = document.getElementById('year-range');
-  if (!yearEl) return;
-  var currentYear = new Date().getFullYear();
-  var startYear = yearEl.getAttribute('data-start') || String(currentYear);
-  yearEl.textContent = String(startYear) === String(currentYear) ? String(startYear) : String(startYear) + '–' + String(currentYear);
-}
+    document.addEventListener('click', function (event) {
+      if (!nav.classList.contains('is-open')) return;
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+        closeMenu();
+      }
+    });
+  }
 
-function adjustLinksForNonIndex() {
-  var path = window.location.pathname || '';
-  var isIndex = path === '/' || path.endsWith('/index.html') || path.endsWith('index.html');
-  if (isIndex) return;
-  var anchors = document.querySelectorAll('header a, footer a');
-  anchors.forEach(function(a) {
-    var href = a.getAttribute('href');
-    if (!href) return;
-    if (href === '#') {
-      a.setAttribute('href', 'index.html');
-      return;
+  function updateYearRange() {
+    var yearEl = document.getElementById('year-range');
+    if (!yearEl) return;
+    var currentYear = new Date().getFullYear();
+    var startYear = yearEl.getAttribute('data-start') || String(currentYear);
+    yearEl.textContent =
+      String(startYear) === String(currentYear)
+        ? String(startYear)
+        : startYear + '–' + currentYear;
+  }
+
+  function initContactFormValidation() {
+    var form = document.querySelector('.contact-form');
+    if (!form) return;
+
+    var fields = Array.prototype.slice.call(
+      form.querySelectorAll('input[required], textarea[required]')
+    );
+
+    function validateField(field) {
+      var value = field.value.trim();
+      var isValid = true;
+
+      if (!value) {
+        isValid = false;
+      } else if (field.type === 'email') {
+        isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      field.classList.toggle('is-invalid', !isValid);
+      field.setAttribute('aria-invalid', String(!isValid));
+      return isValid;
     }
-    if (href.charAt(0) === '#') {
-      a.setAttribute('href', 'index.html' + href);
-    }
-  });
-}
 
-document.addEventListener('DOMContentLoaded', function() {
-  Promise.all([
-    loadPartialInto('header', 'partials/header.html'),
-    loadPartialInto('footer.footer', 'partials/footer.html')
-  ]).then(function() {
-    // update CSS var for header height to prevent anchor clipping under fixed navbar
-    var updateHeaderHeightVar = function() {
-      var header = document.querySelector('header');
-      if (!header) return;
-      var h = header.getBoundingClientRect().height;
-      document.documentElement.style.setProperty('--header-h', h + 'px');
-    };
+    fields.forEach(function (field) {
+      field.addEventListener('input', function () {
+        if (field.classList.contains('is-invalid')) {
+          validateField(field);
+        }
+      });
+      field.addEventListener('blur', function () {
+        if (field.value.trim() !== '') {
+          validateField(field);
+        }
+      });
+    });
+
+    form.addEventListener('submit', function (event) {
+      var firstInvalid = null;
+      fields.forEach(function (field) {
+        if (!validateField(field) && !firstInvalid) {
+          firstInvalid = field;
+        }
+      });
+
+      if (firstInvalid) {
+        event.preventDefault();
+        firstInvalid.focus();
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
     updateHeaderHeightVar();
     window.addEventListener('resize', updateHeaderHeightVar);
-    adjustLinksForNonIndex();
-    initializeNavbarCollapse();
+    initMobileNav();
     updateYearRange();
+    initContactFormValidation();
   });
-});
-
-
+})();

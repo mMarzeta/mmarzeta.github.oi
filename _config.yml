@@ -1,22 +1,17 @@
-title: Kancelaria Adwokacka Marzena Litewka
-description: Profesjonalna pomoc prawna w Krakowie. Prawo cywilne, rodzinne, gospodarcze, karne.
-url: "https://marzena-litewka.pl"
-baseurl: "" # leave empty for root
+title: Kancelaria Adwokacka Marzena Litewka-Marzęta
+description: Profesjonalna pomoc prawna w Krakowie. Prawo cywilne, rodzinne, gospodarcze, karne oraz obsługa przedsiębiorców.
+url: "https://www.marzena-litewka.pl"
+baseurl: ""
 
-author: Marzena Litewka
+author: Marzena Litewka-Marzęta
 email: adwokat@marzena-litewka.pl
 
-# Social
 social:
-  name: Marzena Litewka
+  name: Marzena Litewka-Marzęta
   links:
-    - https://marzena-litewka.pl
+    - https://www.marzena-litewka.pl
     - mailto:adwokat@marzena-litewka.pl
 
-# Theme (if you use a Jekyll theme, otherwise comment out)
-# theme: minima
-
-# Build settings
 markdown: kramdown
 permalink: pretty
 exclude:
@@ -25,11 +20,5 @@ exclude:
   - package.json
   - package-lock.json
 
-# Plugins (if you use any)
-# plugins:
-#   - jekyll-seo-tag
-#   - jekyll-sitemap
-
-# SEO
 lang: pl
 favicon: /favicon.ico
